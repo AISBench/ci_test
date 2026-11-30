@@ -1,0 +1,15 @@
+name: ci-runner-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: [self-hosted, Linux, run]
+    timeout-minutes: 5
+    steps:
+      - name: Probe self-hosted runner
+        run: |
+          echo "probe ok"
+          hostname
+          python3 --version
