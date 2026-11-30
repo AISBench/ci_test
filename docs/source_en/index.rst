@@ -112,3 +112,5 @@ To help you quickly get started with AISBench Benchmark Tool, we recommend learn
    :hidden:
 
    others/others
+
+CI validation docs-only change.
