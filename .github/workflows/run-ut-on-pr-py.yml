@@ -1,4 +1,4 @@
-name: run_ut_on_pr
+﻿name: run_ut_on_pr
 
 # 执行策略：
 # - 每个 pull_request 都会触发本工作流，保证 required check 始终上报状态；
@@ -30,7 +30,7 @@ env:
 jobs:
   detect_changes:
     name: detect_changes
-    runs-on: [self-hosted, Linux, run]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       run_core: ${{ steps.plan.outputs.run_core }}
@@ -75,8 +75,8 @@ jobs:
     name: core_unit_tests
     needs: detect_changes
     if: needs.detect_changes.outputs.run_core == 'true'
-    runs-on: [self-hosted, Linux, run]
-    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
@@ -156,8 +156,8 @@ jobs:
     name: prefix_cache_tests
     needs: detect_changes
     if: needs.detect_changes.outputs.run_prefix_cache == 'true'
-    runs-on: [self-hosted, Linux, run]
-    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
@@ -235,7 +235,7 @@ jobs:
     name: skill_unit_tests
     needs: detect_changes
     if: needs.detect_changes.outputs.run_ascend_skill == 'true' || needs.detect_changes.outputs.run_devflow_skill == 'true'
-    runs-on: [self-hosted, Linux, run]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout code
